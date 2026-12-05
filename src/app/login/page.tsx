@@ -6,6 +6,7 @@ import { CONTAS_DEMO, SENHA_DEMO } from "@/infra/seed";
 import { entrar } from "../actions";
 import { Botao } from "@/components/ui";
 import { Aviso, Campo, classeCampo } from "@/components/visual";
+import { Emblema } from "@/components/marca";
 
 const ROTULO = { COORDENACAO: "Coordenação", PROFESSOR: "Professores", ALUNO: "Alunos" } as const;
 
@@ -21,13 +22,17 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,26rem)_1fr] lg:gap-10">
       <div>
-        <div className="mb-6">
-          <p className="rotulo-mono text-verde-700">Universidade Federal do Amapá</p>
-          <h1 className="mt-1 text-3xl font-extrabold text-grafite-900">Acompanhe seu TCC em um só lugar</h1>
-          <p className="mt-2 text-sm text-aco">Entregas, avaliações e progresso centralizados: sem e-mails soltos nem mensagens perdidas.</p>
+        <div className="mb-6 flex items-start gap-4">
+          <Emblema size={56} className="shrink-0" />
+          <div>
+            <p className="rotulo-mono text-verde-700">Universidade Federal do Amapá</p>
+            <h1 className="mt-1 text-3xl font-extrabold leading-tight text-grafite-900">Acompanhe seu TCC em um só lugar</h1>
+            <p className="mt-2 text-sm text-aco">Entregas, avaliações e progresso centralizados — sem e-mails soltos nem mensagens perdidas.</p>
+          </div>
         </div>
         <Aviso erro={sp.erro} ok={sp.ok} />
-        <form action={entrar} className="space-y-4 rounded-xl border border-gelo bg-white p-5 shadow-sm">
+        <form action={entrar} className="space-y-4 rounded-xl border border-gelo bg-white p-6 shadow-sm">
+          <p className="rotulo-mono text-aco">Entrar no sistema</p>
           <Campo rotulo="E-mail">
             <input name="email" type="email" required autoComplete="email" className={classeCampo} placeholder="voce@exemplo.com" />
           </Campo>

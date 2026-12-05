@@ -4,6 +4,7 @@ import "./globals.css";
 import { usuarioAtual, rotaInicial } from "@/lib/sessao";
 import { contarNaoLidas } from "@/services/consultas";
 import { sair } from "./actions";
+import { Marca, AssinaturaUnifap } from "@/components/marca";
 
 export const metadata: Metadata = {
   title: "ProTCC · Acompanhamento de TCC – UNIFAP",
@@ -34,14 +35,16 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <a href="#conteudo" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-ouro-500 focus:px-4 focus:py-2 focus:font-semibold focus:text-grafite-900">
           Pular para o conteúdo
         </a>
+        <div className="border-b border-white/10 bg-[#141418] text-gelo/70">
+          <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-1.5">
+            <span className="rotulo-mono text-[10px] text-gelo/60">Universidade Federal do Amapá</span>
+            <span className="rotulo-mono hidden text-[10px] text-gelo/50 sm:block">Engenharia de Software II</span>
+          </div>
+        </div>
         <header className="bg-grafite-900 text-white">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3">
-            <Link href={u ? rotaInicial(u.perfil) : "/login"} className="flex items-center gap-3">
-              <span className="flex size-10 items-center justify-center rounded-lg bg-verde-900 font-titulo text-lg font-extrabold ring-1 ring-white/20">P</span>
-              <span className="leading-tight">
-                <span className="block font-titulo text-lg font-extrabold">ProTCC</span>
-                <span className="block text-[11px] text-gelo/80">UNIFAP · Ciência da Computação</span>
-              </span>
+            <Link href={u ? rotaInicial(u.perfil) : "/login"} className="rounded-lg focus-visible:outline-offset-4" aria-label="ProTCC — início">
+              <Marca tom="escuro" />
             </Link>
             {u && (
               <nav className="flex flex-wrap items-center gap-1 text-sm" aria-label="Principal">
@@ -77,12 +80,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <div className="grafismo" aria-hidden />
         </header>
         <main id="conteudo" className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:py-8">{children}</main>
-        <footer className="bg-grafite-900 text-gelo/80">
+        <footer className="mt-10 bg-grafite-900 text-gelo/80">
           <div className="grafismo" aria-hidden />
-          <div className="mx-auto max-w-6xl px-4 py-5 text-xs leading-relaxed">
-            <p className="font-semibold text-white">ProTCC · Engenharia de Software II</p>
-            <p>Bacharelado em Ciência da Computação · Universidade Federal do Amapá · Docente: Adeildo Telles da Silva</p>
-            <p className="mt-1 text-gelo/60">Projeto acadêmico. Os dados exibidos são fictícios, para demonstração.</p>
+          <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-7 sm:flex-row sm:items-center sm:justify-between">
+            <AssinaturaUnifap tom="escuro" />
+            <div className="text-xs leading-relaxed sm:text-right">
+              <p className="font-semibold text-white">ProTCC · Engenharia de Software II</p>
+              <p>Bacharelado em Ciência da Computação · UNIFAP · Docente: Adeildo Telles da Silva</p>
+              <p className="mt-1 text-gelo/55">Projeto acadêmico. Dados fictícios, para demonstração.</p>
+            </div>
           </div>
         </footer>
       </body>
