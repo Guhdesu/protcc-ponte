@@ -59,7 +59,7 @@ export function Cartao({ children, className = "" }: { children: React.ReactNode
 export function Titulo({ children, sub, acao }: { children: React.ReactNode; sub?: React.ReactNode; acao?: React.ReactNode }) {
   return (
     <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-      <div className="min-w-0">
+      <div className="min-w-0 border-l-[3px] border-ouro-500 pl-3.5">
         <h1 className="text-2xl font-extrabold text-grafite-900 sm:text-3xl">{children}</h1>
         {sub && <p className="mt-1 text-sm text-aco">{sub}</p>}
       </div>
