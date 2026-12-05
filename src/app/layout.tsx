@@ -8,6 +8,8 @@ import { sair } from "./actions";
 export const metadata: Metadata = {
   title: "ProTCC · Acompanhamento de TCC – UNIFAP",
   description: "Sistema web para centralizar, gerenciar e acompanhar o desenvolvimento de Trabalhos de Conclusão de Curso.",
+  // Projeto acadêmico com modo demonstração aberto: não deve aparecer em buscadores.
+  robots: { index: false, follow: false },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#1c1c21" };
 
@@ -29,6 +31,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         />
       </head>
       <body className="flex min-h-screen flex-col">
+        <a href="#conteudo" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-ouro-500 focus:px-4 focus:py-2 focus:font-semibold focus:text-grafite-900">
+          Pular para o conteúdo
+        </a>
         <header className="bg-grafite-900 text-white">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3">
             <Link href={u ? rotaInicial(u.perfil) : "/login"} className="flex items-center gap-3">
@@ -56,10 +61,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   {naoLidas > 0 && <span className="ml-1.5 rounded-full bg-ouro-500 px-1.5 py-0.5 text-[11px] font-bold text-grafite-900">{naoLidas}</span>}
                 </Link>
                 <span className="mx-1 hidden h-6 w-px bg-white/20 sm:block" />
-                <span className="hidden px-2 text-xs text-gelo/90 sm:block">
+                <Link href="/conta" className="hidden rounded-md px-2 py-1 text-xs text-gelo/90 hover:bg-white/10 sm:block" title="Minha conta">
                   {u.nome}
                   <span className="block text-[10px] uppercase tracking-wide text-ouro-500">{ROTULO[u.perfil]}</span>
-                </span>
+                </Link>
+                <Link className="rounded-md px-3 py-2 hover:bg-white/10 sm:hidden" href="/conta">
+                  Conta
+                </Link>
                 <form action={sair}>
                   <button className="rounded-md border border-white/25 px-3 py-2 text-xs font-semibold hover:bg-white/10">Sair</button>
                 </form>
@@ -68,7 +76,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </div>
           <div className="grafismo" aria-hidden />
         </header>
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:py-8">{children}</main>
+        <main id="conteudo" className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:py-8">{children}</main>
         <footer className="bg-grafite-900 text-gelo/80">
           <div className="grafismo" aria-hidden />
           <div className="mx-auto max-w-6xl px-4 py-5 text-xs leading-relaxed">

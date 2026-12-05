@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Cartao, SecaoTitulo, Selo, Titulo } from "@/components/visual";
+import { DiagramaComponentes, DiagramaImplantacao } from "@/components/diagramas";
 
 const ELEMENTOS = [
   ["TCC", "src/domain/tcc.ts", "Conhece integrantes (máx. 2 – RN01) e orientador (RN06); responde se o aluno é integrante (R1); calcula o progresso (RN13)."],
@@ -32,6 +33,14 @@ const CASOS = [
   ["UC10", "Acompanhar TCCs do curso", "/coordenacao · /coordenacao/auditoria"],
 ] as const;
 
+const QUALIDADE = [
+  ["RNF01 · Segurança de acesso", "Senhas protegidas e acesso restrito por perfil.", "Senhas com hash bcrypt; cookie de sessão assinado (HMAC); cada rota exige o perfil correto; troca de senha em “Minha conta”; cabeçalhos HTTP de segurança e envio de arquivos só de tipos permitidos."],
+  ["RNF03 · Desempenho", "Telas de consulta e painéis em até 3 s em 95% das requisições.", "Consultas agregadas em SQL, sem N+1. Medido em produção (ver docs/arquitetura.md); a primeira requisição após inatividade pode levar mais por causa da função serverless."],
+  ["RNF04 · Usabilidade", "Interface responsiva, sem rolagem horizontal em celular.", "Layout mobile-first com Tailwind; verificado por teste visual em 360 px nas telas principais; alvos de toque de 44 px; link “Pular para o conteúdo”."],
+  ["RNF05 · Auditoria", "Toda ação crítica registra quem, quando e o quê.", "Tela de auditoria com filtros (coordenação). O teste de auditoria cobre cadastro, convites, submissão, avaliação e troca de senha."],
+  ["RNF06 · Histórico inviolável", "Nova versão nunca apaga a anterior.", "Repositório só insere; gatilhos do banco recusam UPDATE e DELETE em entrega, avaliação e auditoria (testado)."],
+] as const;
+
 export default function Sobre() {
   return (
     <>
@@ -50,9 +59,19 @@ export default function Sobre() {
         </Cartao>
         <Cartao>
           <p className="rotulo-mono text-verde-700">Qualidade verificável</p>
-          <p className="mt-1 font-bold">30 testes automatizados</p>
-          <p className="mt-1 text-sm text-aco">Cobrem as regras RN01–RN13, a imutabilidade do histórico (RNF06), a auditoria (RNF05) e o controle de acesso (RNF02).</p>
+          <p className="mt-1 font-bold">46 testes automatizados</p>
+          <p className="mt-1 text-sm text-aco">Cobrem as regras RN01–RN13, a imutabilidade do histórico (RNF06), a auditoria (RNF05), o controle de acesso (RNF02), a validação de arquivos e o modo demonstração.</p>
         </Cartao>
+      </div>
+
+      <SecaoTitulo>Diagrama de componentes</SecaoTitulo>
+      <div className="mb-8">
+        <DiagramaComponentes />
+      </div>
+
+      <SecaoTitulo>Diagrama de implantação</SecaoTitulo>
+      <div className="mb-8">
+        <DiagramaImplantacao />
       </div>
 
       <SecaoTitulo>Elementos da Missão 4 → código</SecaoTitulo>
@@ -77,6 +96,19 @@ export default function Sobre() {
                 <Selo tom={tom === "ok" ? "verde" : tom === "aberta" ? "ouro" : "neutro"}>{tom === "ok" ? "implementada" : tom === "aberta" ? "proposta" : "substituída"}</Selo>
               </div>
               <p className="mt-1 text-sm text-aco">{s}</p>
+            </Cartao>
+          </li>
+        ))}
+      </ul>
+
+      <SecaoTitulo>Cenários de qualidade → evidência</SecaoTitulo>
+      <ul className="mb-8 space-y-2">
+        {QUALIDADE.map(([id, cenario, evid]) => (
+          <li key={id}>
+            <Cartao className="!p-3.5">
+              <p className="font-mono text-sm font-bold text-verde-900">{id}</p>
+              <p className="text-sm font-semibold">{cenario}</p>
+              <p className="mt-1 text-sm text-aco">{evid}</p>
             </Cartao>
           </li>
         ))}
