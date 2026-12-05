@@ -6,7 +6,7 @@ import { CONTAS_DEMO, SENHA_DEMO } from "@/infra/seed";
 import { entrar } from "../actions";
 import { Botao } from "@/components/ui";
 import { Aviso, Campo, classeCampo } from "@/components/visual";
-import { Emblema } from "@/components/marca";
+import { LogoUnifap } from "@/components/marca";
 
 const ROTULO = { COORDENACAO: "Coordenação", PROFESSOR: "Professores", ALUNO: "Alunos" } as const;
 
@@ -22,13 +22,11 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,26rem)_1fr] lg:gap-10">
       <div>
-        <div className="mb-6 flex items-start gap-4">
-          <Emblema size={56} className="shrink-0" />
-          <div>
-            <p className="rotulo-mono text-verde-700">Universidade Federal do Amapá</p>
-            <h1 className="mt-1 text-3xl font-extrabold leading-tight text-grafite-900">Acompanhe seu TCC em um só lugar</h1>
-            <p className="mt-2 text-sm text-aco">Entregas, avaliações e progresso centralizados — sem e-mails soltos nem mensagens perdidas.</p>
-          </div>
+        <div className="mb-6">
+          <LogoUnifap tom="claro" altura={52} />
+          <p className="rotulo-mono mt-5 text-verde-700">Bacharelado em Ciência da Computação</p>
+          <h1 className="mt-1 text-3xl font-extrabold leading-tight text-grafite-900">Acompanhe seu TCC em um só lugar</h1>
+          <p className="mt-2 text-sm text-aco">Entregas, avaliações e progresso centralizados, sem e-mails soltos nem mensagens perdidas.</p>
         </div>
         <Aviso erro={sp.erro} ok={sp.ok} />
         <form action={entrar} className="space-y-4 rounded-xl border border-gelo bg-white p-6 shadow-sm">

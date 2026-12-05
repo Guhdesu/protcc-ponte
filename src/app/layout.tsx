@@ -4,7 +4,7 @@ import "./globals.css";
 import { usuarioAtual, rotaInicial } from "@/lib/sessao";
 import { contarNaoLidas } from "@/services/consultas";
 import { sair } from "./actions";
-import { Marca, AssinaturaUnifap } from "@/components/marca";
+import { Marca, AssinaturaUnifap, LogoUnifap } from "@/components/marca";
 
 export const metadata: Metadata = {
   title: "ProTCC · Acompanhamento de TCC – UNIFAP",
@@ -43,9 +43,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </div>
         <header className="bg-grafite-900 text-white">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3">
-            <Link href={u ? rotaInicial(u.perfil) : "/login"} className="rounded-lg focus-visible:outline-offset-4" aria-label="ProTCC — início">
-              <Marca tom="escuro" />
-            </Link>
+            <div className="flex items-center gap-4">
+              <a href="https://www2.unifap.br" target="_blank" rel="noopener noreferrer" className="hidden shrink-0 sm:block" title="Site da UNIFAP">
+                <LogoUnifap tom="escuro" altura={34} />
+              </a>
+              <span className="hidden h-9 w-px bg-white/15 sm:block" aria-hidden />
+              <Link href={u ? rotaInicial(u.perfil) : "/login"} className="rounded-lg focus-visible:outline-offset-4" aria-label="ProTCC — início">
+                <Marca tom="escuro" />
+              </Link>
+            </div>
             {u && (
               <nav className="flex flex-wrap items-center gap-1 text-sm" aria-label="Principal">
                 <Link className="rounded-md px-3 py-2 hover:bg-white/10" href={rotaInicial(u.perfil)}>
