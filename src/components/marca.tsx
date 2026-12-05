@@ -2,7 +2,7 @@
  * Identidade visual do ProTCC.
  * Emblema ORIGINAL (não é o brasão oficial da UNIFAP): três degraus de progresso
  * encimados por um losango dourado — referência ao acompanhamento de etapas do TCC.
- * Para usar o brasão oficial, coloque o arquivo em /public e troque o <Emblema/> por uma <Image/>.
+ * A logo oficial da UNIFAP fica em /public/marca e é usada por <LogoUnifap/>.
  */
 
 export function Emblema({ size = 40, className = "" }: { size?: number; className?: string }) {
@@ -32,15 +32,29 @@ export function Marca({ tom = "escuro", size = 40 }: { tom?: "escuro" | "claro";
   );
 }
 
-/** Assinatura institucional da UNIFAP, em uma linha tipográfica (sem reproduzir o brasão oficial). */
+/**
+ * Logo oficial da UNIFAP (brasão + sigla), arquivos em /public/marca.
+ * "claro" = versão colorida para fundo claro; "escuro" = sigla em branco para fundo escuro.
+ */
+export function LogoUnifap({ tom = "claro", altura = 40 }: { tom?: "escuro" | "claro"; altura?: number }) {
+  const src = tom === "escuro" ? "/marca/unifap-horizontal-branco.png" : "/marca/unifap-horizontal.png";
+  const proporcao = tom === "escuro" ? 319 / 120 : 531 / 200;
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={src} alt="UNIFAP — Universidade Federal do Amapá" width={Math.round(altura * proporcao)} height={altura} style={{ height: altura, width: "auto" }} />;
+}
+
+/** Assinatura institucional: logo da UNIFAP + curso. */
 export function AssinaturaUnifap({ tom = "escuro" }: { tom?: "escuro" | "claro" }) {
-  const forte = tom === "escuro" ? "text-white" : "text-grafite-900";
   const fraco = tom === "escuro" ? "text-gelo/70" : "text-aco";
   return (
-    <span className="flex items-center gap-2.5">
-      <span className={`font-titulo text-sm font-extrabold tracking-wide ${forte}`}>UNIFAP</span>
-      <span className={tom === "escuro" ? "text-gelo/30" : "text-gelo"} aria-hidden>|</span>
-      <span className={`text-[11px] uppercase tracking-[0.14em] ${fraco}`}>Ciência da Computação</span>
+    <span className="flex items-center gap-3">
+      <LogoUnifap tom={tom} altura={36} />
+      <span className={tom === "escuro" ? "h-7 w-px bg-white/20" : "h-7 w-px bg-gelo"} aria-hidden />
+      <span className={`text-[11px] uppercase leading-tight tracking-[0.14em] ${fraco}`}>
+        Ciência da
+        <br />
+        Computação
+      </span>
     </span>
   );
 }
