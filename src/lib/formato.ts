@@ -32,4 +32,5 @@ export const ROTULO_ACAO: Record<string, string> = {
   NOVA_VERSAO: "Nova versão de etapa",
   APROVACAO: "Aprovação de etapa",
   SOLICITACAO_ALTERACAO: "Solicitação de alterações",
+  ALTERACAO_SENHA: "Alteração de senha",
 };

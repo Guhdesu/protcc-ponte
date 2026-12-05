@@ -7,6 +7,17 @@ import "./notificacao";
 
 export const TAMANHO_MAX_ARQUIVO = 3.5 * 1024 * 1024;
 
+/** Formatos aceitos nas entregas (documentos, apresentações, planilhas, imagens e pacotes). Executáveis, scripts e páginas web ficam de fora. */
+export const EXTENSOES_PERMITIDAS = ["pdf", "doc", "docx", "odt", "rtf", "txt", "md", "tex", "bib", "ppt", "pptx", "odp", "xls", "xlsx", "ods", "csv", "png", "jpg", "jpeg", "gif", "webp", "zip", "7z", "ipynb"] as const;
+
+export function validarArquivo(nome: string): string {
+  const limpo = nome.split(/[\\/]/).pop()!.replace(/[\u0000-\u001f]/g, "").trim().slice(0, 180);
+  const ext = limpo.includes(".") ? limpo.split(".").pop()!.toLowerCase() : "";
+  if (!limpo || !(EXTENSOES_PERMITIDAS as readonly string[]).includes(ext))
+    throw new ErroDeDominio("ARQUIVO_INVALIDO", `Formato não aceito. Use: ${EXTENSOES_PERMITIDAS.slice(0, 12).join(", ")}… ou envie um link.`);
+  return limpo;
+}
+
 export interface PedidoSubmissao {
   tccId: number;
   etapaId: number;
@@ -24,6 +35,7 @@ export interface PedidoSubmissao {
 export async function submeterEtapa(p: PedidoSubmissao): Promise<{ entregaId: number; versao: number }> {
   if (p.arquivo && p.arquivo.dados.byteLength > TAMANHO_MAX_ARQUIVO)
     throw new ErroDeDominio("ARQUIVO_GRANDE", "Arquivo acima de 3,5 MB. Envie um arquivo menor ou informe um link.");
+  if (p.arquivo) p = { ...p, arquivo: { ...p.arquivo, nome: validarArquivo(p.arquivo.nome) } };
   const link = p.linkExterno?.trim() || null;
   if (link && !/^https?:\/\//i.test(link)) throw new ErroDeDominio("DADOS_INVALIDOS", "O link precisa começar com http:// ou https://.");
 

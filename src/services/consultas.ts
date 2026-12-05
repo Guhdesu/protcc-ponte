@@ -160,10 +160,17 @@ export async function dashboardProfessor(profId: number) {
 export type FiltroCoord = "todos" | "sem-orientador" | "aguardando" | "alertas";
 
 /** UC10 / RF15: visão geral da coordenação. */
-export async function dashboardCoordenacao(filtro: FiltroCoord = "todos") {
+const normalizar = (t: string) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+
+export async function dashboardCoordenacao(filtro: FiltroCoord = "todos", busca = "") {
   const db = await getDb();
   const todos = (await db.query(`${BASE_LINHA} GROUP BY t.id, o.nome ORDER BY t.titulo`)).rows.map(paraLinha);
+  const termo = normalizar(busca.trim());
   const linhas = todos.filter((l) => {
+    if (termo) {
+      const alvo = normalizar([l.titulo, l.orientadorNome ?? "", l.area ?? "", ...l.integrantes.map((i) => i.nome)].join(" "));
+      if (!alvo.includes(termo)) return false;
+    }
     if (filtro === "sem-orientador") return l.alertas.includes("SEM_ORIENTADOR");
     if (filtro === "aguardando") return l.aguardando > 0;
     if (filtro === "alertas") return l.alertas.length > 0;
@@ -188,14 +195,30 @@ export async function dashboardCoordenacao(filtro: FiltroCoord = "todos") {
   };
 }
 
-export async function listarAuditoria(limite = 200) {
+export interface FiltroAuditoria {
+  limite?: number;
+  acao?: string;
+  busca?: string;
+}
+
+/** RNF05: consulta do registro de auditoria, com filtro por tipo de ação e busca por pessoa, detalhe ou TCC. */
+export async function consultarAuditoria({ limite = 200, acao, busca }: FiltroAuditoria = {}) {
   const db = await getDb();
-  return (
+  const termo = busca?.trim() ? `%${busca.trim().replace(/[%_\\]/g, (c) => "\\" + c)}%` : null;
+  const rows = (
     await db.query(
-      `SELECT l.*, t.titulo AS tcc_titulo FROM log_auditoria l LEFT JOIN tcc t ON t.id = l.tcc_id ORDER BY l.criado_em DESC, l.id DESC LIMIT $1`,
-      [limite],
+      `SELECT l.*, t.titulo AS tcc_titulo FROM log_auditoria l LEFT JOIN tcc t ON t.id = l.tcc_id
+        WHERE ($2::text IS NULL OR l.acao = $2)
+          AND ($3::text IS NULL OR l.usuario_nome ILIKE $3 OR l.detalhes ILIKE $3 OR t.titulo ILIKE $3)
+        ORDER BY l.criado_em DESC, l.id DESC LIMIT $1`,
+      [limite + 1, acao || null, termo],
     )
   ).rows;
+  return { itens: rows.slice(0, limite), temMais: rows.length > limite };
+}
+
+export async function listarAuditoria(limite = 200) {
+  return (await consultarAuditoria({ limite })).itens;
 }
 
 export async function notificacoesDe(usuarioId: number) {

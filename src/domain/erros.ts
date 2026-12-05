@@ -15,7 +15,9 @@ export type CodigoErro =
   | "CONVITE_INVALIDO"
   | "DADOS_INVALIDOS"
   | "PERFIL_INCORRETO"
-  | "ARQUIVO_GRANDE";
+  | "ARQUIVO_GRANDE"
+  | "ARQUIVO_INVALIDO"
+  | "SENHA_INCORRETA";
 
 /** Erro de regra de negócio: a mensagem é segura para exibir ao usuário. */
 export class ErroDeDominio extends Error {

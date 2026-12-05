@@ -4,7 +4,8 @@ import { revalidatePath } from "next/cache";
 import { ErroDeDominio } from "@/domain/erros";
 import { garantirPronto } from "@/infra/pronto";
 import { criarSessao, encerrarSessao, exigirUsuario, rotaInicial } from "@/lib/sessao";
-import { autenticar, cadastrarUsuario } from "@/services/usuarios";
+import { alterarSenha, autenticar, buscarPorEmail, cadastrarUsuario } from "@/services/usuarios";
+import { demoAtiva, ehContaDemo, reiniciarDemonstracao } from "@/infra/demo";
 import { cadastrarPreProjeto, convidarOrientador, convidarParceiro, responderConviteDupla, responderConviteOrientacao } from "@/services/tcc";
 import { submeterEtapa } from "@/services/submissao";
 import { avaliarEntrega } from "@/services/avaliacao";
@@ -127,4 +128,23 @@ export async function marcarLidasAction() {
   await marcarLidas(u.id);
   revalidatePath("/notificacoes");
   redirect("/notificacoes");
+}
+
+export async function alterarSenhaAction(f: FormData) {
+  const u = await exigirUsuario();
+  const r = await tentar(() => alterarSenha(u, txt(f, "atual"), txt(f, "nova"), txt(f, "confirmacao")));
+  voltar("/conta", r, "Senha alterada com sucesso.");
+}
+
+/** Modo demonstração: a coordenação de exemplo restaura os dados originais (datas relativas a hoje). */
+export async function reiniciarDemoAction(f: FormData) {
+  const u = await exigirUsuario("COORDENACAO");
+  if (!demoAtiva() || !ehContaDemo(u.email)) redirect("/coordenacao?" + q("erro", "Reinício disponível apenas para a conta de demonstração."));
+  if (txt(f, "confirmar") !== "on") redirect("/coordenacao?" + q("erro", "Marque a confirmação para restaurar os dados de exemplo."));
+  const r = await tentar(reiniciarDemonstracao);
+  if (!r.ok) redirect("/coordenacao?" + q("erro", r.msg));
+  const novo = await buscarPorEmail(u.email);
+  if (novo) await criarSessao(novo.id);
+  revalidatePath("/", "layout");
+  redirect("/coordenacao?" + q("ok", "Dados de demonstração restaurados."));
 }
