@@ -4,7 +4,8 @@ Engenharia de Software II · UNIFAP · Docente: Adeildo Telles da Silva
 
 > **Senha de todas as contas de demonstração:** `protcc123`.
 > Na tela de login, cada conta tem um botão de entrada com um toque (modo demonstração).
-> Para voltar ao estado inicial dos dados: no Neon, apague as tabelas (ou crie um novo banco) e recarregue a página: o sistema recria o esquema e os dados de exemplo sozinho.
+> **Antes de apresentar:** entre como Coordenação (`coordenacao@protcc.demo`), abra o painel e use **Restaurar dados de exemplo** (rodapé da página, marque a confirmação). Isso apaga tudo o que foi criado, recria as 12 contas e reposiciona as datas em relação a hoje, para que "há N dias" e os alertas fiquem coerentes.
+> (Alternativa pelo Neon: apagar as tabelas e recarregar o site.)
 
 ## Contas e o que cada uma mostra
 
@@ -121,12 +122,35 @@ Execução recomendada: duas janelas (uma normal, uma anônima) para trocar de p
 | V39 | RNF04 | F12 → modo dispositivo (390 px) em `/aluno`, `/tcc/1`, `/coordenacao`, login | **Sem rolagem horizontal** | ☐ |
 | V40 | RNF01/02 | Conferido em V03 e V30–V34 | — | ☐ |
 
+## B.5b Recursos de acabamento
+
+| ID | Requisito | Passos | Resultado esperado | ✔ |
+|---|---|---|---|---|
+| V41 | UC10 | Coordenação → `/coordenacao` → digitar `ana` em **Buscar** | Só o TCC da Ana e do Bruno; "Limpar busca" volta à lista. Acentos e maiúsculas são ignorados | ☐ |
+| V42 | UC10 | Buscar `zzzz` | Mensagem "Nenhum TCC encontrado" | ☐ |
+| V43 | RNF05 | Coordenação → Auditoria → filtrar **Tipo de ação = Submissão** e buscar `rafael` | Lista reduzida; "Limpar" restaura; "Carregar mais" aparece com muitos registros | ☐ |
+| V44 | RNF01 | Cadastre uma conta nova → **Minha conta** (nome no topo) → trocar a senha com a senha atual errada | Erro "Senha atual incorreta"; nada muda | ☐ |
+| V45 | RNF01/05 | Mesma tela com a senha atual correta e uma nova (≥ 6 caracteres) → sair e entrar com a nova | Entra com a nova; a antiga deixa de funcionar; a Auditoria mostra "Alteração de senha" **sem** exibir senhas | ☐ |
+| V46 | RNF01 | Em uma conta de demonstração, abrir **Minha conta** | Aviso de que a senha padrão é mantida (sem formulário) | ☐ |
+| V47 | Segurança | Como aluno, enviar uma entrega com arquivo `.exe`, `.html` ou `.js` | Recusado: "tipo de arquivo não permitido"; nenhuma entrega criada | ☐ |
+| V48 | Segurança | Enviar um `.pdf` ou `.docx` | Aceito normalmente (versão registrada) | ☐ |
+| V49 | Robustez | Abrir `/qualquer-coisa` | Página 404 amigável com botão "Voltar ao painel" | ☐ |
+| V50 | Demonstração | Coordenação → **Restaurar dados de exemplo** (sem marcar a confirmação) | Erro pedindo a confirmação; nada é apagado | ☐ |
+| V51 | Demonstração | Marcar a confirmação e restaurar | Mensagem de sucesso; 5 TCCs; contas criadas por testes somem; a sessão continua | ☐ |
+| V52 | RNF06 | Depois de restaurar, repetir V36–V37 | A imutabilidade continua valendo (gatilhos recriados) | ☐ |
+
+> O botão de restaurar só aparece para contas `@protcc.demo` e some com `DEMO_SEED=false` ou `DEMO_RESET=false`.
+
 ## B.6 Testes automatizados (`npm test`)
 
 Rodam o sistema inteiro contra um Postgres embutido. Cada bloco corresponde a requisitos do modelo:
 
 | Bloco de testes | Verifica |
 |---|---|
+| Tipos de arquivo | Aceita PDF/DOCX/ZIP etc.; recusa `.exe`, `.js`, `.html`, `.svg`, sem extensão; recusada não cria entrega |
+| Minha conta | Troca de senha, auditoria sem vazar senha, validações, conta demo protegida |
+| Auditoria e busca | Filtros por ação e texto, `%`/`_` como texto, paginação; busca da coordenação sem acento/caixa |
+| Modo demonstração | Restaurar recria 12 contas e 5 TCCs, mantém gatilhos, datas relativas a hoje, respeita `DEMO_SEED=false` |
 | UC05 – Submeter etapa | Cenário da Missão 4 (dupla envia v2 após alterações), RN08, RN10, RN11, RN12, R1, R2, entrega vazia, arquivo, **concorrência** (duas submissões simultâneas: só uma entra) |
 | UC06 – Avaliar entrega | RN09, parecer obrigatório, RF12/RN13 (progresso 3/7 = 43%) |
 | RNF06 / ADR-01 | UPDATE/DELETE recusados pelo banco; repositório sem operações de alterar/excluir; `Entrega` congelada; sem autor/data não nasce |
@@ -148,6 +172,7 @@ Rodam o sistema inteiro contra um Postgres embutido. Cada bloco corresponde a re
 
 - **D11 em aberto:** as etapas são uma lista fixa de 7 itens (`ETAPAS_PADRAO`); ainda não há configuração pela coordenação.
 - **E-mail simulado:** o canal de e-mail apenas registra no log do servidor (sem SMTP nesta versão); o aviso dentro do sistema é real.
-- **Arquivos até 3,5 MB** (limite da plataforma gratuita); acima disso, usar link.
+- **Arquivos até 3,5 MB** (limite da plataforma gratuita); acima disso, usar link. Só são aceitos tipos de documento, planilha, apresentação, imagem, texto e pacote (`.zip`); executáveis, scripts e páginas web são recusados.
+- **Restaurar dados** apaga contas e entregas criadas durante os testes; é uma função só de demonstração (desligue com `DEMO_RESET=false`).
 - **Alertas de atraso** são indicadores por tempo parado/aguardando; não há prazos por etapa (não estão nos requisitos da Missão 2).
 - **Autoatendimento de coordenação:** a conta de coordenação é criada pela instituição (seed), não por cadastro.

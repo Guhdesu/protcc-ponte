@@ -106,7 +106,7 @@ Requisitos funcionais (RF01–RF15), não funcionais (RNF01–RNF06), regras de 
 ```bash
 npm install
 npm run dev          # http://localhost:3000 (sem DATABASE_URL usa um Postgres embutido em .data/)
-npm test             # 30 testes automatizados (regras do modelo, imutabilidade, auditoria, acesso)
+npm test             # 46 testes automatizados (regras do modelo, imutabilidade, auditoria, acesso)
 ```
 
 Na primeira execução o sistema cria o esquema e carrega **dados de demonstração** (desative com `DEMO_SEED=false`).
@@ -118,6 +118,7 @@ Na tela de login há botões de entrada com um toque para cada perfil de exemplo
 | `SESSION_SECRET` | Segredo do cookie de sessão (opcional; se ausente é derivado da `DATABASE_URL`) |
 | `DEMO_SEED` | `false` desliga a carga automática de dados de exemplo |
 | `DEMO_LOGIN` | `false` esconde os botões de login de demonstração |
+| `DEMO_RESET` | `false` desliga o botão "Restaurar dados de exemplo" da coordenação demo |
 
 **Deploy gratuito:** ver [docs/deploy.md](docs/deploy.md) (Vercel + Neon).
 
@@ -141,7 +142,8 @@ Na tela de login há botões de entrada com um toque para cada perfil de exemplo
 | **Missão 3** – Raio-X estrutural do projeto | Princípios de projeto aplicados ao UC05: decomposição, módulos, coesão, acoplamento e diário de decisões | [Markdown](docs/missao-3-raio-x-estrutural.md) |
 | **Missão 4** – Mapa de responsabilidades e qualidade | Elementos candidatos e cartões CRC do UC05, riscos de coesão/acoplamento, RNFs que pressionam o projeto, teste da mudança e decisões D08–D11 | [Markdown](docs/missao-4-mapa-de-responsabilidades.md) |
 | **Roteiro de apresentação e validação** | Passo a passo para demonstrar as telas e validar RF/RN/RNF, com contas de exemplo | [Markdown](docs/roteiro-apresentacao-e-validacao.md) |
-| **ADRs** | ADR-01 (entregas imutáveis) e ADR-02 (monólito modular) | [docs/adr](docs/adr) |
+| **Arquitetura (Eixo 5)** | Diagramas de componentes e implantação, cenários de qualidade com evidência e RNF03 medido | [docs/arquitetura.md](docs/arquitetura.md) |
+| **ADRs** | ADR-01 (entregas imutáveis), ADR-02 (monólito modular) e ADR-03 (hospedagem gratuita) | [docs/adr](docs/adr) |
 | **Apresentação** | Slides do projeto (10 slides, com notas do apresentador) | [PPTX](docs/apresentacao/ProTCC_Apresentacao.pptx) |
 
 ## Estrutura do repositório
