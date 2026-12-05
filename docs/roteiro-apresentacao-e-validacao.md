@@ -129,10 +129,10 @@ Execução recomendada: duas janelas (uma normal, uma anônima) para trocar de p
 | V41 | UC10 | Coordenação → `/coordenacao` → digitar `ana` em **Buscar** | Só o TCC da Ana e do Bruno; "Limpar busca" volta à lista. Acentos e maiúsculas são ignorados | ☐ |
 | V42 | UC10 | Buscar `zzzz` | Mensagem "Nenhum TCC encontrado" | ☐ |
 | V43 | RNF05 | Coordenação → Auditoria → filtrar **Tipo de ação = Submissão** e buscar `rafael` | Lista reduzida; "Limpar" restaura; "Carregar mais" aparece com muitos registros | ☐ |
-| V44 | RNF01 | Cadastre uma conta nova → **Minha conta** (nome no topo) → trocar a senha com a senha atual errada | Erro "Senha atual incorreta"; nada muda | ☐ |
+| V44 | RNF01 | Cadastre uma conta nova → **Minha conta** (nome no topo) → trocar a senha com a senha atual errada | Erro "A senha atual está incorreta."; nada muda | ☐ |
 | V45 | RNF01/05 | Mesma tela com a senha atual correta e uma nova (≥ 6 caracteres) → sair e entrar com a nova | Entra com a nova; a antiga deixa de funcionar; a Auditoria mostra "Alteração de senha" **sem** exibir senhas | ☐ |
 | V46 | RNF01 | Em uma conta de demonstração, abrir **Minha conta** | Aviso de que a senha padrão é mantida (sem formulário) | ☐ |
-| V47 | Segurança | Como aluno, enviar uma entrega com arquivo `.exe`, `.html` ou `.js` | Recusado: "tipo de arquivo não permitido"; nenhuma entrega criada | ☐ |
+| V47 | Segurança | Como aluno, enviar uma entrega com arquivo `.exe`, `.html` ou `.js` | Recusado: "Formato não aceito…"; nenhuma entrega criada | ☐ |
 | V48 | Segurança | Enviar um `.pdf` ou `.docx` | Aceito normalmente (versão registrada) | ☐ |
 | V49 | Robustez | Abrir `/qualquer-coisa` | Página 404 amigável com botão "Voltar ao painel" | ☐ |
 | V50 | Demonstração | Coordenação → **Restaurar dados de exemplo** (sem marcar a confirmação) | Erro pedindo a confirmação; nada é apagado | ☐ |
